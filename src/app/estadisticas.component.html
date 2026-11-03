@@ -1,0 +1,177 @@
+<section class="estadisticas-pagina">
+  <header class="estadisticas-encabezado">
+    <div>
+      <span class="estadisticas-etiqueta">
+        CONTROL Y MONITOREO
+      </span>
+      <h2>Estadísticas e historial</h2>
+      <p>
+        Resumen automático de entradas y salidas del ITSC.
+      </p>
+    </div>
+    <button
+      type="button"
+      class="estadisticas-actualizar"
+      (click)="actualizarAhora()">
+      ↻ Actualizar
+    </button>
+  </header>
+  @if (error) {
+    <div class="estadisticas-error">
+      {{ error }}
+    </div>
+  }
+  <div class="estadisticas-tarjetas">
+    <article class="estadistica-tarjeta tarjeta-entrada">
+      <span class="estadistica-icono">↓</span>
+      <span class="estadistica-label">Entradas de hoy</span>
+      <strong>{{ datos.resumen.entradasHoy }}</strong>
+      <small>Registros de entrada</small>
+    </article>
+    <article class="estadistica-tarjeta tarjeta-salida">
+      <span class="estadistica-icono">↑</span>
+      <span class="estadistica-label">Salidas de hoy</span>
+      <strong>{{ datos.resumen.salidasHoy }}</strong>
+      <small>Registros de salida</small>
+    </article>
+    <article class="estadistica-tarjeta tarjeta-dentro">
+      <span class="estadistica-icono">♙</span>
+      <span class="estadistica-label">Personas dentro</span>
+      <strong>{{ datos.resumen.personasDentro }}</strong>
+      <small>Según el último movimiento</small>
+    </article>
+    <article class="estadistica-tarjeta tarjeta-total">
+      <span class="estadistica-icono">▤</span>
+      <span class="estadistica-label">Movimientos de hoy</span>
+      <strong>{{ datos.resumen.movimientosHoy }}</strong>
+      <small>Entradas y salidas</small>
+    </article>
+  </div>
+  <div class="estadisticas-graficas">
+    <article class="estadisticas-panel">
+      <div class="estadisticas-panel-titulo">
+        <div>
+          <h3>Entradas y salidas por hora</h3>
+          <p>Movimientos registrados durante el día actual.</p>
+        </div>
+      </div>
+      <div class="estadisticas-leyenda">
+        <span><i class="leyenda-entrada"></i> Entradas</span>
+        <span><i class="leyenda-salida"></i> Salidas</span>
+      </div>
+      @if (datos.porHora.length > 0) {
+        <div class="grafica-horas">
+          @for (hora of datos.porHora; track hora.hora) {
+            <div class="grafica-hora-fila">
+              <span class="grafica-hora-label">
+                {{ hora.hora }}
+              </span>
+              <div class="grafica-barras">
+                <div class="grafica-barra-fondo">
+                  <div
+                    class="grafica-barra grafica-barra-entrada"
+                    [style.width.%]="porcentajeHora(hora, 'entradas')">
+                  </div>
+                </div>
+                <strong>{{ hora.entradas }}</strong>
+                <div class="grafica-barra-fondo">
+                  <div
+                    class="grafica-barra grafica-barra-salida"
+                    [style.width.%]="porcentajeHora(hora, 'salidas')">
+                  </div>
+                </div>
+                <strong>{{ hora.salidas }}</strong>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="estadisticas-vacio">
+          {{ cargando ? 'Cargando datos...' : 'Todavía no hay movimientos para mostrar.' }}
+        </p>
+      }
+    </article>
+    <article class="estadisticas-panel">
+      <h3>Movimientos por tipo de persona</h3>
+      <p>Distribución de los movimientos de hoy.</p>
+      @if (datos.porTipo.length > 0) {
+        <div class="grafica-tipos">
+          @for (tipo of datos.porTipo; track tipo.tipo_persona) {
+            <div class="grafica-tipo-item">
+              <div class="grafica-tipo-detalle">
+                <span>{{ nombreTipo(tipo.tipo_persona) }}</span>
+                <strong>{{ tipo.cantidad }}</strong>
+              </div>
+              <div class="grafica-tipo-fondo">
+                <div
+                  class="grafica-tipo-barra"
+                  [style.width.%]="porcentajeTipo(tipo)">
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="estadisticas-vacio">
+          {{ cargando ? 'Cargando datos...' : 'Todavía no hay movimientos para mostrar.' }}
+        </p>
+      }
+    </article>
+  </div>
+  <article class="estadisticas-panel estadisticas-panel-historial">
+    <div class="estadisticas-panel-titulo">
+      <div>
+        <h3>Movimientos recientes</h3>
+        <p>Los últimos 15 registros guardados en la base de datos.</p>
+      </div>
+      <span class="estadisticas-estado">
+        ● Actualización automática
+      </span>
+    </div>
+    <div class="tabla-estadisticas-contenedor">
+      <table class="tabla-estadisticas">
+        <thead>
+          <tr>
+            <th>Fecha y hora</th>
+            <th>Nombre</th>
+            <th>Tipo de persona</th>
+            <th>Identificador</th>
+            <th>Movimiento</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (movimiento of datos.recientes; track movimiento.id_movimiento) {
+            <tr>
+              <td>{{ movimiento.fecha_hora | date:'dd/MM/yyyy, hh:mm:ss a':'America/Mexico_City' }}</td>
+              <td>
+                <strong>{{ movimiento.nombre_completo }}</strong>
+              </td>
+              <td>{{ nombreTipo(movimiento.tipo_persona) }}</td>
+              <td>{{ movimiento.identificador || '—' }}</td>
+              <td>
+                <span
+                  class="movimiento-chip"
+                  [class.chip-entrada]="movimiento.tipo_movimiento === 'ENTRADA'"
+                  [class.chip-salida]="movimiento.tipo_movimiento === 'SALIDA'">
+                  {{ nombreMovimiento(movimiento.tipo_movimiento) }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="estadisticas-vacio">
+                {{ cargando ? 'Cargando historial...' : 'No hay movimientos recientes.' }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <footer class="estadisticas-pie">
+      @if (ultimaActualizacion) {
+        Última actualización: {{ ultimaActualizacion }}
+      }
+      <span>La información procede de MySQL.</span>
+    </footer>
+  </article>
+</section>

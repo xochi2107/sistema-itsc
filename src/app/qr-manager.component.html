@@ -1,0 +1,244 @@
+<section class="qr-admin">
+
+  <div class="qr-admin-header">
+    <div>
+      <span class="qr-etiqueta">ADMINISTRACIÓN</span>
+      <h2>Generador de credenciales QR</h2>
+      <p>
+        Genera credenciales individuales o imprime las credenciales
+        de todos los estudiantes.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="qr-btn-actualizar"
+      (click)="cargarAlumnos()"
+      [disabled]="cargando || generandoTodos">
+      ↻ Actualizar lista
+    </button>
+  </div>
+
+  <div class="qr-resumen">
+    <div>
+      <span>Estudiantes registrados</span>
+      <strong>{{ alumnos.length }}</strong>
+    </div>
+
+    <div>
+      <span>Resultados de búsqueda</span>
+      <strong>{{ alumnosFiltrados.length }}</strong>
+    </div>
+  </div>
+
+  <div class="qr-acciones-masivas">
+    <div>
+      <h3>Generación masiva</h3>
+      <p>
+        Genera e imprime las credenciales con los datos y códigos QR
+        de todos los estudiantes cargados.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="qr-btn-masivo"
+      (click)="imprimirTodos()"
+      [disabled]="cargando || generandoTodos || alumnos.length === 0">
+
+      @if (generandoTodos) {
+        Generando credenciales...
+      } @else {
+        Imprimir todas las credenciales
+      }
+    </button>
+  </div>
+
+  @if (mensaje) {
+    <div class="qr-mensaje">
+      {{ mensaje }}
+    </div>
+  }
+
+  @if (error) {
+    <div class="qr-error">
+      {{ error }}
+    </div>
+  }
+
+  <div class="qr-busqueda">
+    <input
+      type="text"
+      [(ngModel)]="busqueda"
+      placeholder="Buscar por número de control, nombre o carrera..."
+      autocomplete="off">
+  </div>
+
+  @if (cargando) {
+    <div class="qr-cargando">
+      Cargando estudiantes...
+    </div>
+  } @else {
+
+    <div class="qr-tabla-contenedor">
+      <table class="qr-tabla">
+        <thead>
+          <tr>
+            <th>Número de control</th>
+            <th>Nombre del estudiante</th>
+            <th>Carrera</th>
+            <th>Semestre</th>
+            <th>Grupo</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (alumno of alumnosFiltrados; track alumno.id_alumno) {
+            <tr>
+              <td>{{ alumno.numero_control }}</td>
+
+              <td>
+                {{ alumno.nombre }} {{ alumno.apellidos }}
+              </td>
+
+              <td>
+                {{ obtenerCarrera(alumno) || 'Sin carrera' }}
+              </td>
+
+              <td>
+                {{ alumno.semestre || 'No disponible' }}
+              </td>
+
+              <td>
+                {{ alumno.grupo || 'No disponible' }}
+              </td>
+
+              <td>
+                <button
+                  type="button"
+                  class="qr-btn-individual"
+                  (click)="generarQR(alumno)"
+                  [disabled]="cargandoQR || generandoTodos">
+                  Generar credencial
+                </button>
+              </td>
+            </tr>
+          }
+
+          @if (alumnosFiltrados.length === 0) {
+            <tr>
+              <td colspan="6" class="qr-vacio">
+                No se encontraron estudiantes.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</section>
+
+@if (alumnoSeleccionado && imagenQR) {
+  <div class="qr-modal-fondo">
+    <div class="qr-modal">
+
+      <button
+        type="button"
+        class="qr-modal-cerrar"
+        (click)="cerrarVistaQR()">
+        ×
+      </button>
+
+      <span class="qr-etiqueta">CREDENCIAL DIGITAL ITSC</span>
+
+      <h2>Credencial del estudiante</h2>
+
+      <div class="qr-credencial">
+
+        <div class="qr-credencial-encabezado">
+          <h3>INSTITUTO TECNOLÓGICO SUPERIOR DE CINTALAPA</h3>
+          <p>CREDENCIAL DE IDENTIFICACIÓN ESTUDIANTIL</p>
+        </div>
+
+        <div class="qr-credencial-contenido">
+
+          <div class="qr-credencial-datos">
+            <h3>
+              {{ alumnoSeleccionado.nombre }}
+              {{ alumnoSeleccionado.apellidos }}
+            </h3>
+
+            <div class="qr-dato">
+              <span>Número de control</span>
+              <strong>{{ alumnoSeleccionado.numero_control }}</strong>
+            </div>
+
+            <div class="qr-dato">
+              <span>Carrera</span>
+              <strong>
+                {{ obtenerCarrera(alumnoSeleccionado) || 'No disponible' }}
+              </strong>
+            </div>
+
+            <div class="qr-dato">
+              <span>Semestre</span>
+              <strong>
+                {{ obtenerSemestre(alumnoSeleccionado) }}
+              </strong>
+            </div>
+
+            <div class="qr-dato">
+              <span>Grupo</span>
+              <strong>
+                {{ obtenerGrupo(alumnoSeleccionado) }}
+              </strong>
+            </div>
+          </div>
+
+          <div class="qr-credencial-codigo">
+            <img
+              [src]="imagenQR"
+              alt="Código QR del estudiante">
+
+            <span>ESCANEAR QR</span>
+          </div>
+
+        </div>
+
+        <div class="qr-credencial-pie">
+          SISTEMA DE CONTROL DE ACCESO ITSC
+        </div>
+
+      </div>
+
+      <p class="qr-nota">
+        El código QR contiene el número de control del estudiante.
+      </p>
+
+      <div class="qr-modal-acciones">
+        <button
+          type="button"
+          class="qr-btn-descargar"
+          (click)="descargarQR()"
+          [disabled]="descargandoCredencial">
+
+          @if (descargandoCredencial) {
+            Preparando imagen...
+          } @else {
+            Descargar credencial PNG
+          }
+        </button>
+
+        <button
+          type="button"
+          class="qr-btn-cerrar"
+          (click)="cerrarVistaQR()">
+          Cerrar
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

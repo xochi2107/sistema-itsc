@@ -1,0 +1,103 @@
+<div class="sistema">
+  <header class="encabezado">
+    <div class="logo">
+      <img src="logo.png" alt="Logo del ITSC">
+      <div>
+        <h1>Sistema ITSC</h1>
+        <span>Sistema de Gestión</span>
+      </div>
+    </div>
+    <div class="usuario">
+      <span>Administrador</span>
+      <button>Salir</button>
+    </div>
+  </header>
+  <div class="contenido">
+    <aside class="menu">
+      <div class="menu-titulo">
+        MENÚ PRINCIPAL
+      </div>
+      <a class="menu-item activo" routerLink="/inicio">
+        <span>⌂</span>
+        Inicio
+      </a>
+      <a class="menu-item" routerLink="/usuarios" routerLinkActive="activo">
+        <span>👥</span>
+        Usuarios
+      </a>
+      <a class="menu-item" routerLink="/alumnos" routerLinkActive="activo">
+        <span>🎓</span>
+        Alumnos
+      </a>
+      <a class="menu-item" routerLink="/docentes" routerLinkActive="activo">
+        <span>👨‍🏫</span>
+        Docentes
+      </a>
+      <a class="menu-item" routerLink="/reportes" routerLinkActive="activo">
+        <span>📊</span>
+        Reportes
+      </a>
+      <a class="menu-item" routerLink="/configuracion" routerLinkActive="activo">
+        <span>⚙</span>
+        Configuración
+      </a>
+    </aside>
+    <main class="principal">
+      <div class="titulo-pagina">
+        <div>
+          <h2>Bienvenido al Sistema ITSC</h2>
+          <p>Panel principal de administración</p>
+        </div>
+      </div>
+      <section class="tarjetas">
+        <div class="tarjeta">
+          <div class="icono azul">👥</div>
+          <div>
+            <span class="tarjeta-titulo">Usuarios</span>
+            <strong>0</strong>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <div class="icono verde">🎓</div>
+          <div>
+            <span class="tarjeta-titulo">Alumnos</span>
+            <strong>0</strong>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <div class="icono naranja">👨‍🏫</div>
+          <div>
+            <span class="tarjeta-titulo">Docentes</span>
+            <strong>0</strong>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <div class="icono morado">📊</div>
+          <div>
+            <span class="tarjeta-titulo">Reportes</span>
+            <strong>0</strong>
+          </div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Información del sistema</h3>
+        </div>
+        <div class="panel-contenido">
+          <div class="informacion">
+            <span>Institución</span>
+            <strong>Instituto Tecnológico Superior de Cintalapa</strong>
+          </div>
+          <div class="informacion">
+            <span>Sistema</span>
+            <strong>Sistema Web de Gestión</strong>
+          </div>
+          <div class="informacion">
+            <span>Estado</span>
+            <strong class="estado">● Sistema activo</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>

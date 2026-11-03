@@ -1,0 +1,12 @@
+
+
+node_modules/
+dist/
+.angular/
+.env
+.env.*
+!.env.example
+backend/.env
+certs/*.pem
+*.sql
+*.log

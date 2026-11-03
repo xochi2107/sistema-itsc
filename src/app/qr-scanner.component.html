@@ -1,0 +1,72 @@
+
+<div class="qr-overlay">
+  <div class="qr-modal">
+
+    <div class="qr-header">
+      <div>
+        <h2>Escanear credencial estudiantil</h2>
+        <p>Utiliza la cámara para leer el QR o código de barras de la credencial.</p>
+      </div>
+
+      <button
+        type="button"
+        class="btn-cerrar"
+        (click)="cerrarEscaner()"
+        aria-label="Cerrar escáner">
+        ✕
+      </button>
+    </div>
+
+    <div class="qr-video-container">
+
+      <video
+        #videoElement
+        autoplay
+        muted
+        playsinline>
+      </video>
+
+      <div class="qr-marco"></div>
+
+      <div class="qr-etiqueta">
+        Coloca el código dentro del recuadro
+      </div>
+
+    </div>
+
+    @if (cargando) {
+      <p class="qr-mensaje">
+        <span class="qr-punto"></span>
+        Iniciando cámara...
+      </p>
+    }
+
+    @if (error) {
+      <div class="qr-error">
+        {{ error }}
+      </div>
+
+      <button
+        type="button"
+        class="btn-reintentar"
+        (click)="iniciarCamara()">
+        Reintentar
+      </button>
+    }
+
+    <div class="qr-formatos">
+      <strong>Formatos compatibles:</strong>
+      <span>QR</span>
+      <span>Code 128</span>
+      <span>Code 39</span>
+      <span>EAN</span>
+      <span>UPC</span>
+    </div>
+
+    <p class="qr-ayuda">
+      El sistema leerá el código y buscará al estudiante para consultar
+      sus datos y permitir registrar su entrada o salida.
+    </p>
+
+  </div>
+</div>

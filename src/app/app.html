@@ -1,0 +1,1712 @@
+@if (verificandoSesion) {
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#082f49,#075985,#0f766e);padding:24px;font-family:Arial,sans-serif;">
+    <div style="background:#fff;border-radius:18px;padding:32px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 55px #0003;">
+      <img src="/logo.png" alt="Logo ITSC" style="width:90px;height:90px;object-fit:contain;margin-bottom:14px;" />
+      <h2 style="margin:0;color:#0f3b56;">Sistema de Control de Acceso</h2>
+      <p style="color:#64748b;">Verificando sesión...</p>
+      </div>
+  </div>
+  } @else if (!autenticado) {
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#082f49 0%,#075985 55%,#0f766e 100%);padding:24px;box-sizing:border-box;font-family:Arial,sans-serif;">
+    <section style="background:#fff;border-radius:20px;padding:34px;max-width:440px;width:100%;box-sizing:border-box;box-shadow:0 24px 70px #0004;">
+      <div style="text-align:center;margin-bottom:26px;">
+        <img src="/logo.png" alt="Logo del Instituto Tecnológico Superior de Cintalapa" style="width:100px;height:100px;object-fit:contain;margin-bottom:12px;" />
+        <div style="font-size:12px;letter-spacing:2px;font-weight:700;color:#0d9488;">INSTITUTO TECNOLÓGICO</div>
+        <h1 style="font-size:25px;line-height:1.25;color:#0f3b56;margin:8px 0;">Sistema de Control de Acceso</h1>
+        <p style="color:#64748b;margin:0;">Ingresa con tu cuenta institucional</p>
+      </div>
+      <form (ngSubmit)="iniciarSesion()" style="display:grid;gap:16px;">
+        <div style="display:grid;gap:7px;">
+          <label for="usuario-login" style="font-weight:600;color:#334155;">Usuario</label>
+          <input id="usuario-login" name="usuario" type="text" [(ngModel)]="credenciales.usuario" autocomplete="username" required placeholder="Escribe tu usuario" style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;outline-color:#0d9488;" />
+        </div>
+        <div style="display:grid;gap:7px;">
+          <label for="password-login" style="font-weight:600;color:#334155;">Contraseña</label>
+          <div style="display:flex;gap:8px;">
+            <input id="password-login" name="password" [type]="mostrarPassword ? 'text' : 'password'" [(ngModel)]="credenciales.password" autocomplete="current-password" required placeholder="Escribe tu contraseña" style="min-width:0;flex:1;padding:13px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;outline-color:#0d9488;" />
+            <button type="button" (click)="mostrarPassword = !mostrarPassword" style="padding:0 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#334155;cursor:pointer;">{{ mostrarPassword ? 'Ocultar' : 'Ver' }}</button>
+          </div>
+        </div>
+        @if (mensajeLogin) {
+          <div role="alert" style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:12px;border-radius:10px;font-size:14px;">{{ mensajeLogin }}</div>
+        }
+        <button
+          type="submit"
+          [disabled]="iniciandoSesion"
+          [style.opacity]="iniciandoSesion ? '0.7' : '1'"
+          style="padding:14px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px;font-weight:700;cursor:pointer;">
+          {{ iniciandoSesion ? 'Validando acceso...' : 'Iniciar sesión' }}
+        </button>
+      </form>
+      <p style="text-align:center;font-size:12px;color:#94a3b8;margin:24px 0 12px;">
+  Acceso autorizado únicamente para personal registrado
+  </p>
+  <div class="enlaces-legales">
+  <button type="button" (click)="abrirAviso('legal')">
+    Aviso legal
+  </button>
+  <button type="button" (click)="abrirAviso('privacidad')">
+    Aviso de privacidad
+  </button>
+  <button type="button" (click)="abrirAviso('cookies')">
+    Cookies y sesiones
+  </button>
+  </div>
+  @if (tipoAvisoAbierto) {
+  <div class="fondo-aviso" (click)="cerrarAviso()">
+    <section
+      class="ventana-aviso"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-aviso-login"
+      (click)="$event.stopPropagation()">
+      <button
+        type="button"
+        class="cerrar-aviso"
+        aria-label="Cerrar aviso"
+        (click)="cerrarAviso()">
+        ✕
+      </button>
+      @if (tipoAvisoAbierto === 'legal') {
+        <h2 id="titulo-aviso-login">Aviso legal</h2>
+        <p>
+          El Sistema de Control de Acceso es un prototipo desarrollado
+          con fines académicos como parte de un proyecto de residencia.
+          Su objetivo es apoyar el registro y la consulta de entradas
+          y salidas de estudiantes, docentes, personal administrativo
+          y visitantes.
+        </p>
+        <p>
+          El acceso al prototipo está limitado a usuarios autorizados
+          según sus permisos. Su eventual implementación institucional
+          deberá ser revisada y autorizada por las instancias
+          correspondientes.
+        </p>
+      }
+      @if (tipoAvisoAbierto === 'privacidad') {
+        <h2 id="titulo-aviso-login">Aviso de privacidad</h2>
+        <p>
+          Este prototipo contempla el manejo de datos identificativos,
+          datos de contacto y registros de entradas y salidas. Para
+          visitantes, puede incluir información sobre la institución
+          de procedencia, la persona que visitan y el motivo de la visita.
+        </p>
+        <p>
+          La información se contempla para realizar pruebas de registro,
+          seguimiento y consulta de movimientos dentro del alcance
+          académico del proyecto.
+        </p>
+        <p>
+          Se recomienda utilizar datos ficticios durante las pruebas.
+          Antes de tratar datos personales reales o implementar el sistema
+          oficialmente, deberán determinarse y validarse el responsable
+          del tratamiento, las finalidades, la conservación, las medidas
+          de seguridad y los medios para ejercer los derechos aplicables.
+        </p>
+        <p class="nota-aviso">
+          Este texto es un borrador académico y no sustituye el aviso
+          de privacidad formal que corresponda.
+        </p>
+      }
+      @if (tipoAvisoAbierto === 'cookies') {
+        <h2 id="titulo-aviso-login">Cookies y sesiones</h2>
+        <p>
+          El sistema puede utilizar una cookie técnica para mantener
+          la sesión de los usuarios autenticados y asociar sus solicitudes
+          con dicha sesión.
+        </p>
+        <p>
+          Su configuración y duración dependen de los ajustes del servidor.
+          Esta descripción deberá verificarse con la configuración real
+          del prototipo y actualizarse si se incorporan otras cookies
+          o tecnologías similares.
+        </p>
+      }
+      <button
+        type="button"
+        class="boton-cerrar-aviso"
+        (click)="cerrarAviso()">
+        Cerrar
+      </button>
+    </section>
+  </div>
+}
+    </section>
+  </div>
+} @else {
+<div class="contenedor">
+  <!-- =====================================================
+       ENCABEZADO
+  ====================================================== -->
+<header class="encabezado">
+  <div class="encabezado-contenido">
+    <div class="identidad-institucional">
+      <img
+        src="/logo.png"
+        alt="Logo del Instituto Tecnológico Superior de Cintalapa"
+        class="logo-itsc"
+      />
+      <div class="titulos">
+        <h1>
+          Sistema de Control de Acceso
+        </h1>
+        <p>
+          Instituto Tecnológico Superior de Cintalapa
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+<div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;padding:10px 20px;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:13px;">
+  <span style="color:#334155;">Sesión: <strong>{{ usuarioActual?.nombre }} {{ usuarioActual?.apellidos }}</strong></span>
+  <span style="background:#ccfbf1;color:#115e59;border-radius:20px;padding:5px 10px;font-weight:700;">{{ usuarioActual?.rol }}</span>
+  <button type="button" (click)="cerrarSesion()" style="border:1px solid #cbd5e1;background:#fff;color:#334155;padding:7px 12px;border-radius:8px;cursor:pointer;">Cerrar sesión</button>
+</div>
+  <!-- =====================================================
+       CONTENIDO PRINCIPAL
+  ====================================================== -->
+  <main class="contenido">
+  <nav class="menu-modulos" aria-label="Módulos del sistema">
+  <button
+    type="button"
+    (click)="vistaActual = 'INICIO'; tipoSeleccionado = ''; mostrarAdministracion = false;">
+    🏠 Inicio
+  </button>
+
+  <button
+    type="button"
+    (click)="abrirEstadisticas()">
+    📊 Gráficas y estadísticas
+  </button>
+
+  <button
+    type="button"
+    (click)="abrirReportes()">
+    📑 Consultas y reportes
+  </button>
+
+  <button
+    type="button"
+    (click)="abrirPersonasDentro()">
+    👥 Personas dentro del ITSC
+  </button>
+
+  @if (esAdministrador) {
+    <button
+      type="button"
+      (click)="abrirAdministracion()">
+      ⚙️ Administración de registros
+    </button>
+
+    <button
+      type="button"
+      (click)="abrirAuditoria()">
+      🧾 Historial de auditoría
+    </button>
+  }
+</nav>
+<!-- =================================================
+     INICIO
+================================================== -->
+@if (tipoSeleccionado === '' && vistaActual === 'INICIO') {
+  <section class="bienvenida">
+    <h2>
+      Control de acceso
+    </h2>
+    <p>
+      Selecciona el tipo de persona que deseas
+      identificar o registrar.
+    </p>
+    @if (puedeRegistrarMovimientos) {
+    <div class="tipos-persona">
+      <!-- ESTUDIANTE -->
+      <button
+        class="tipo-card"
+        (click)="seleccionarTipo('estudiante')">
+        <div class="tipo-icono">
+          🎓
+        </div>
+        <h3>
+          Estudiante
+        </h3>
+        <p>
+          Buscar por número de control
+        </p>
+      </button>
+      <!-- DOCENTE -->
+      <button
+        class="tipo-card"
+        (click)="seleccionarTipo('docente')">
+        <div class="tipo-icono">
+          👨‍🏫
+        </div>
+        <h3>
+          Docente
+        </h3>
+        <p>
+          Buscar o registrar docente
+        </p>
+      </button>
+      <!-- ADMINISTRATIVO -->
+      <button
+        class="tipo-card"
+        (click)="seleccionarTipo('administrativo')">
+        <div class="tipo-icono">
+          👨‍💼
+        </div>
+        <h3>
+          Administrativo
+        </h3>
+        <p>
+          Buscar o registrar administrativo
+        </p>
+      </button>
+      <!-- VISITANTE -->
+      <button
+        class="tipo-card"
+        (click)="seleccionarTipo('visitante')">
+        <div class="tipo-icono">
+          👤
+        </div>
+        <h3>
+          Visitante
+        </h3>
+        <p>
+          Buscar o registrar visitante
+        </p>
+      </button>
+    </div>
+    } @else {
+   <div class="seccion-card">
+    <h2>📊 Modo de consulta</h2>
+    <p>
+      Tu cuenta permite consultar la información del sistema.
+      Utiliza las opciones de gráficas, reportes y personas
+      dentro del ITSC para revisar los registros.
+    </p>
+  </div>
+}
+  </section>
+}
+<!-- =================================================
+     BOTÓN VOLVER
+================================================== -->
+@if (tipoSeleccionado !== '') {
+  <button
+    class="btn-volver"
+    (click)="volverInicio()">
+    ← Volver al inicio
+  </button>
+}
+<!-- =================================================
+     ESTUDIANTE
+================================================== -->
+@if (tipoSeleccionado === 'estudiante') {
+  <section class="seccion-principal">
+    <div class="seccion-card">
+      <h2>
+        🎓 Control de estudiante
+      </h2>
+      <p>
+        Escanea la credencial del estudiante
+        o ingresa manualmente su número de control.
+      </p>
+      <!-- BUSCAR ALUMNO -->
+      <div class="busqueda">
+  <input
+    type="text"
+    [(ngModel)]="numeroControl"
+    placeholder="Escanea la credencial o escribe el número de control"
+    maxlength="30"
+    autocomplete="off"
+    autofocus
+    (keyup.enter)="procesarCodigoBarras()"
+  />
+  <button
+    type="button"
+    class="btn-buscar"
+    (click)="buscarAlumno()">
+    🔍 Buscar
+  </button>
+  @if (puedeRegistrarMovimientos) {
+    <button
+      type="button"
+      class="btn-escanear-qr"
+      (click)="abrirEscanerQR()">
+      📷 Escanear QR o Codigo de barras de la credencial
+    </button>
+  }
+</div>
+      <p class="ayuda-escaner">
+        💡 Si utilizas un lector de código de barras,
+        escanea la credencial y espera a que termine
+        automáticamente.
+      </p>
+      <!-- MENSAJE -->
+      @if (mensaje) {
+        <div class="mensaje">
+          {{ mensaje }}
+        </div>
+      }
+      <!-- DATOS DEL ALUMNO -->
+      @if (alumno) {
+        <div class="tarjeta-persona">
+          <h3>
+            Estudiante identificado
+          </h3>
+          <div class="datos-persona">
+            <p>
+              <strong>
+                Nombre:
+              </strong>
+              {{ alumno.nombre }}
+              {{ alumno.apellidos }}
+            </p>
+            <p>
+              <strong>
+                Número de control:
+              </strong>
+              {{ alumno.numero_control }}
+            </p>
+            <p>
+              <strong>
+                Carrera:
+              </strong>
+              {{ alumno['carrera'] }}
+              ({{ alumno.clave_carrera }})
+            </p>
+            <p>
+              <strong>
+                Semestre:
+              </strong>
+              {{ alumno.semestre }}
+            </p>
+            <p>
+              <strong>
+                Edad:
+              </strong>
+              {{ alumno.edad }}
+            </p>
+            <p>
+              <strong>
+                Grupo:
+              </strong>
+              {{ alumno.grupo }}
+            </p>
+            <p>
+              <strong>
+                Correo:
+              </strong>
+              {{ alumno.correo }}
+            </p>
+            <p>
+              <strong>
+                Teléfono:
+              </strong>
+              {{ alumno.telefono }}
+            </p>
+          </div>
+          <!-- ENTRADA / SALIDA -->
+          <div class="acciones">
+            <button
+              class="btn-entrada"
+              (click)="registrarEntrada()">
+              🚪 Registrar entrada
+            </button>
+            <button
+              class="btn-salida"
+              (click)="registrarSalida()">
+              🚪 Registrar salida
+            </button>
+          </div>
+          @if (mensajeMovimiento) {
+            <div class="mensaje-movimiento">
+              {{ mensajeMovimiento }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}
+<!-- =================================================
+     DOCENTE
+================================================== -->
+@if (tipoSeleccionado === 'docente') {
+  <section class="seccion-principal">
+    <div class="seccion-card">
+      <h2>
+        👨‍🏫 Control de docentes
+      </h2>
+      <p>
+        Busca un docente registrado o registra
+        uno nuevo si todavía no existe.
+      </p>
+      <!-- BUSCAR DOCENTE -->
+      <div class="seccion-card">
+        <h3>
+          🔍 Buscar docente
+        </h3>
+        <p>
+          Puedes buscar por número de empleado,
+          nombre o correo.
+        </p>
+        <div class="busqueda">
+          <input
+            type="text"
+            [(ngModel)]="busquedaDocente"
+            placeholder="Número de empleado, nombre o correo"
+            autocomplete="off"
+            (keyup.enter)="buscarDocente()"
+          />
+          <button
+            class="btn-buscar"
+            (click)="buscarDocente()">
+            🔍 Buscar
+          </button>
+        </div>
+        @if (mensajeBusquedaDocente) {
+          <div class="mensaje">
+            {{ mensajeBusquedaDocente }}
+          </div>
+        }
+        <!-- RESULTADOS DOCENTES -->
+        @if (docentesEncontrados.length > 0) {
+          <div class="resultados">
+            <h3>
+              Docentes encontrados
+            </h3>
+            @for (
+              docente of docentesEncontrados;
+              track docente.id_docente
+            ) {
+              <div class="resultado-persona">
+                <div class="resultado-datos">
+                  <strong>
+                    {{ docente.nombre }}
+                    {{ docente.apellidos }}
+                  </strong>
+                  <span>
+                    Número de empleado:
+                    {{ docente.numero_empleado }}
+                  </span>
+                  <span>
+                    Correo:
+                    {{ docente.correo || 'No registrado' }}
+                  </span>
+                  <span>
+                    Teléfono:
+                    {{ docente.telefono || 'No registrado' }}
+                  </span>
+                </div>
+                <button
+                  class="btn-seleccionar"
+                  (click)="seleccionarDocente(docente)">
+                  Seleccionar
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <!-- DOCENTE SELECCIONADO -->
+      @if (docenteRegistrado) {
+        <div class="registro-exitoso">
+          <h3>
+            Docente identificado
+          </h3>
+          <p>
+            <strong>
+              Nombre:
+            </strong>
+            {{ docenteRegistrado.nombre }}
+            {{ docenteRegistrado.apellidos }}
+          </p>
+          <p>
+            <strong>
+              Número de empleado:
+            </strong>
+            {{ docenteRegistrado.numero_empleado }}
+          </p>
+          <p>
+            <strong>
+              Correo:
+            </strong>
+            {{ docenteRegistrado.correo || 'No registrado' }}
+          </p>
+          <p>
+            <strong>
+              Teléfono:
+            </strong>
+            {{ docenteRegistrado.telefono || 'No registrado' }}
+          </p>
+          <div class="acciones">
+            <button
+              class="btn-entrada"
+              (click)="registrarEntradaDocente()">
+              🚪 Registrar entrada
+            </button>
+            <button
+              class="btn-salida"
+              (click)="registrarSalidaDocente()">
+              🚪 Registrar salida
+            </button>
+          </div>
+          @if (mensajeMovimientoDocente) {
+            <div class="mensaje-movimiento">
+              {{ mensajeMovimientoDocente }}
+            </div>
+          }
+        </div>
+      }
+      <!-- NUEVO DOCENTE -->
+      @if (!mostrarRegistroDocente) {
+        <button
+          class="btn-registrar"
+          (click)="mostrarFormularioNuevoDocente()">
+          ➕ Registrar nuevo docente
+        </button>
+      }
+      @if (mostrarRegistroDocente) {
+        <div class="formulario">
+          <h3 style="grid-column: 1 / -1;">
+            Registrar nuevo docente
+          </h3>
+          <div class="campo">
+            <label>
+              Número de empleado *
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="docente.numero_empleado"
+              placeholder="Número de empleado"
+            />
+          </div>
+          <div class="campo">
+            <label>
+              Nombre *
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="docente.nombre"
+              placeholder="Nombre"
+            />
+          </div>
+          <div class="campo">
+            <label>
+              Apellidos *
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="docente.apellidos"
+              placeholder="Apellidos"
+            />
+          </div>
+          <div class="campo">
+            <label>
+              Correo institucional
+            </label>
+            <input
+              type="email"
+              [(ngModel)]="docente.correo"
+              placeholder="correo@cintalapa.tecnm.mx"
+            />
+          </div>
+          <div class="campo">
+            <label>
+              Teléfono
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="docente.telefono"
+              placeholder="Teléfono"
+            />
+          </div>
+          <button
+            class="btn-registrar"
+            (click)="registrarDocente()">
+            💾 Guardar docente
+          </button>
+          <button
+            type="button"
+            class="btn-salida"
+            (click)="cancelarRegistroDocente()">
+            Cancelar
+          </button>
+          @if (mensajeDocente) {
+            <div
+              class="mensaje"
+              style="grid-column: 1 / -1;">
+              {{ mensajeDocente }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}
+<!-- =================================================
+     ADMINISTRATIVO
+================================================== -->
+@if (tipoSeleccionado === 'administrativo') {
+  <section class="seccion-principal">
+    <div class="seccion-card">
+      <h2>
+        👨‍💼 Control de personal administrativo
+      </h2>
+      <p>
+        Busca al personal administrativo registrado
+        o registra uno nuevo.
+      </p>
+      <!-- BUSCAR ADMINISTRATIVO -->
+      <div class="seccion-card">
+        <h3>
+          🔍 Buscar administrativo
+        </h3>
+        <p>
+          Puedes buscar por número de empleado,
+          nombre o correo.
+        </p>
+        <div class="busqueda">
+          <input
+            type="text"
+            [(ngModel)]="busquedaAdministrativo"
+            placeholder="Número de empleado, nombre o correo"
+            autocomplete="off"
+            (keyup.enter)="buscarAdministrativo()"
+          />
+          <button
+            class="btn-buscar"
+            (click)="buscarAdministrativo()">
+            🔍 Buscar
+          </button>
+        </div>
+        @if (mensajeBusquedaAdministrativo) {
+          <div class="mensaje">
+            {{ mensajeBusquedaAdministrativo }}
+          </div>
+        }
+        <!-- RESULTADOS ADMINISTRATIVOS -->
+        @if (administrativosEncontrados.length > 0) {
+          <div class="resultados">
+            <h3>
+              Administrativos encontrados
+            </h3>
+            @for (
+              administrativo of administrativosEncontrados;
+              track administrativo.id_administrativo
+            ) {
+              <div class="resultado-persona">
+                <div class="resultado-datos">
+                  <strong>
+                    {{ administrativo.nombre }}
+                    {{ administrativo.apellidos }}
+                  </strong>
+                  <span>
+                    Número de empleado:
+                    {{ administrativo.numero_empleado }}
+                  </span>
+                  <span>
+                    Correo:
+                    {{ administrativo.correo || 'No registrado' }}
+                  </span>
+                  <span>
+                    Departamento:
+                    {{ administrativo.departamento || 'No registrado' }}
+                  </span>
+                  <span>
+                    Puesto:
+                    {{ administrativo.puesto || 'No registrado' }}
+                  </span>
+                  <span>
+                    Teléfono:
+                    {{ administrativo.telefono || 'No registrado' }}
+                  </span>
+                </div>
+                <button
+                  class="btn-seleccionar"
+                  (click)="seleccionarAdministrativo(administrativo)">
+                  Seleccionar
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <!-- ADMINISTRATIVO SELECCIONADO -->
+      @if (administrativoRegistrado) {
+        <div class="registro-exitoso">
+          <h3>
+            Personal administrativo identificado
+          </h3>
+          <p>
+            <strong>
+              Nombre:
+            </strong>
+            {{ administrativoRegistrado.nombre }}
+            {{ administrativoRegistrado.apellidos }}
+          </p>
+          <p>
+            <strong>
+              Número de empleado:
+            </strong>
+            {{ administrativoRegistrado.numero_empleado }}
+          </p>
+          <p>
+            <strong>
+              Departamento:
+            </strong>
+            {{ administrativoRegistrado.departamento || 'No registrado' }}
+          </p>
+          <p>
+            <strong>
+              Puesto:
+            </strong>
+            {{ administrativoRegistrado.puesto || 'No registrado' }}
+          </p>
+          <p>
+            <strong>
+              Correo:
+            </strong>
+            {{ administrativoRegistrado.correo || 'No registrado' }}
+          </p>
+          <div class="acciones">
+            <button
+              class="btn-entrada"
+              (click)="registrarEntradaAdministrativo()">
+              🚪 Registrar entrada
+            </button>
+            <button
+              class="btn-salida"
+              (click)="registrarSalidaAdministrativo()">
+              🚪 Registrar salida
+            </button>
+          </div>
+          @if (mensajeMovimientoAdministrativo) {
+            <div class="mensaje-movimiento">
+              {{ mensajeMovimientoAdministrativo }}
+            </div>
+          }
+        </div>
+      }
+      <!-- REGISTRAR NUEVO ADMINISTRATIVO -->
+      @if (!mostrarRegistroAdministrativo) {
+        <button
+          class="btn-registrar"
+          (click)="mostrarFormularioNuevoAdministrativo()">
+          ➕ Registrar nuevo administrativo
+        </button>
+      }
+      @if (mostrarRegistroAdministrativo) {
+        <div class="formulario">
+          <h3 style="grid-column: 1 / -1;">
+            Registrar nuevo administrativo
+          </h3>
+          <div class="campo">
+            <label>
+              Número de empleado *
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="administrativo.numero_empleado"
+              placeholder="Número de empleado"
+            />
+          </div>
+          <div class="campo">
+            <label>
+              Nombre *
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="administrativo.nombre"
+              placeholder="Nombre"
+            />
+          </div>
+          <div class="campo">
+            <label>
+              Apellidos *
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="administrativo.apellidos"
+              placeholder="Apellidos"
+            />
+          </div>
+          <div class="campo">
+            <label>
+              Correo institucional
+            </label>
+            <input
+              type="email"
+              [(ngModel)]="administrativo.correo"
+              placeholder="correo@cintalapa.tecnm.mx"
+            />
+          </div>
+          <div class="campo">
+            <label>
+              Departamento
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="administrativo.departamento"
+              placeholder="Departamento"
+            />
+          </div>
+          <div class="campo">
+            <label>
+              Puesto
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="administrativo.puesto"
+              placeholder="Puesto"
+            />
+          </div>
+          <div class="campo">
+            <label>
+              Teléfono
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="administrativo.telefono"
+              placeholder="Teléfono"
+            />
+          </div>
+          <button
+            class="btn-registrar"
+            (click)="registrarAdministrativo()">
+            💾 Guardar administrativo
+          </button>
+          <button
+            type="button"
+            class="btn-salida"
+            (click)="cancelarRegistroAdministrativo()">
+            Cancelar
+          </button>
+          @if (mensajeAdministrativo) {
+            <div
+              class="mensaje"
+              style="grid-column: 1 / -1;">
+              {{ mensajeAdministrativo }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}
+<!-- =================================================
+     VISITANTE
+================================================== -->
+<!-- =================================================
+     VISITANTES: BUSCAR, REGISTRAR ENTRADA Y SALIDA
+================================================== -->
+@if (tipoSeleccionado === 'visitante') {
+  <section class="seccion-principal">
+    <div class="seccion-card">
+      <h2>👤 Control de visitantes</h2>
+      <p>Busca visitantes registrados o registra una nueva visita.</p>
+      <!-- BUSCADOR DE VISITANTES ANTERIORES -->
+      <div class="seccion-card">
+        <h3>🔍 Buscar visitante registrado</h3>
+        <p>Busca por nombre, apellidos o teléfono para registrar su salida.</p>
+        <div class="busqueda">
+          <input
+            type="search"
+            [(ngModel)]="busquedaVisitante"
+            placeholder="Nombre, apellidos o teléfono"
+            autocomplete="off"
+            (keyup.enter)="buscarVisitante()"
+          />
+          <button
+            type="button"
+            class="btn-buscar"
+            (click)="buscarVisitante()">
+            🔍 Buscar
+          </button>
+        </div>
+        @if (mensajeBusquedaVisitante) {
+          <div class="mensaje">
+            {{ mensajeBusquedaVisitante }}
+          </div>
+        }
+        @if (visitantesEncontrados.length > 0) {
+          <div class="resultados">
+            <h3>Resultados de búsqueda</h3>
+            @for (
+              persona of visitantesEncontrados;
+              track persona.id_visitante
+            ) {
+              <div class="resultado-persona">
+                <div class="resultado-datos">
+                  <strong>
+                    {{ persona.nombre }} {{ persona.apellidos }}
+                  </strong>
+                  <span>ID: {{ persona.id_visitante }}</span>
+                  <span>Teléfono: {{ persona.telefono || 'No registrado' }}</span>
+                  <span>Departamento: {{ persona.departamento_visitar }}</span>
+                  <span>Persona a visitar: {{ persona.persona_visitar }}</span>
+                  <span>Motivo: {{ persona.asunto }}</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn-seleccionar"
+                  (click)="seleccionarVisitante(persona)">
+                  Seleccionar
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <!-- VISITANTE SELECCIONADO -->
+      @if (visitanteRegistrado) {
+        <div class="registro-exitoso">
+          <h3>✅ Visitante identificado</h3>
+          <p>
+            <strong>ID del visitante:</strong>
+            {{ visitanteRegistrado.id_visitante }}
+          </p>
+          <p>
+            <strong>Nombre:</strong>
+            {{ visitanteRegistrado.nombre }}
+            {{ visitanteRegistrado.apellidos }}
+          </p>
+          <p>
+            <strong>Departamento:</strong>
+            {{ visitanteRegistrado.departamento_visitar }}
+          </p>
+          <p>
+            <strong>Persona a visitar:</strong>
+            {{ visitanteRegistrado.persona_visitar }}
+          </p>
+          <p>
+            <strong>Motivo:</strong>
+            {{ visitanteRegistrado.asunto }}
+          </p>
+          <p>
+            <strong>Teléfono:</strong>
+            {{ visitanteRegistrado.telefono || 'No registrado' }}
+          </p>
+          <div class="acciones">
+            <button
+              type="button"
+              class="btn-entrada"
+              (click)="registrarEntradaVisitante()">
+              🚪 Registrar entrada
+            </button>
+            <button
+              type="button"
+              class="btn-salida"
+              (click)="registrarSalidaVisitante()">
+              🚪 Registrar salida
+            </button>
+          </div>
+          @if (mensajeMovimientoVisitante) {
+            <div class="mensaje-movimiento">
+              {{ mensajeMovimientoVisitante }}
+            </div>
+          }
+        </div>
+      }
+      <!-- FORMULARIO PARA NUEVO VISITANTE -->
+      <div class="seccion-card">
+        <h3>➕ Registrar un nuevo visitante</h3>
+        <p>Utiliza este formulario cuando la persona aún no esté registrada.</p>
+        <div class="formulario">
+          <div class="campo">
+            <label>Nombre *</label>
+            <input
+              type="text"
+              [(ngModel)]="visitante.nombre"
+              placeholder="Nombre"
+            />
+          </div>
+          <div class="campo">
+            <label>Apellidos *</label>
+            <input
+              type="text"
+              [(ngModel)]="visitante.apellidos"
+              placeholder="Apellidos"
+            />
+          </div>
+          <div class="campo">
+            <label>Departamento a visitar *</label>
+            <input
+              type="text"
+              [(ngModel)]="visitante.departamento_visitar"
+              placeholder="Departamento"
+            />
+          </div>
+          <div class="campo">
+            <label>Persona a visitar *</label>
+            <input
+              type="text"
+              [(ngModel)]="visitante.persona_visitar"
+              placeholder="Nombre de la persona"
+            />
+          </div>
+          <div class="campo">
+            <label>Motivo de la visita *</label>
+            <input
+              type="text"
+              [(ngModel)]="visitante.asunto"
+              placeholder="Motivo de la visita"
+            />
+          </div>
+          <div class="campo">
+            <label>Teléfono</label>
+            <input
+              type="text"
+              [(ngModel)]="visitante.telefono"
+              placeholder="Teléfono"
+            />
+          </div>
+          <div class="campo">
+            <label>Institución de procedencia</label>
+            <input
+              type="text"
+              [(ngModel)]="visitante.institucion_procedencia"
+              placeholder="Institución"
+            />
+          </div>
+          <button
+            type="button"
+            class="btn-registrar"
+            (click)="registrarVisitante()">
+            💾 Registrar visitante
+          </button>
+        </div>
+        @if (mensajeVisitante) {
+          <div class="mensaje">
+            {{ mensajeVisitante }}
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}
+<!-- =====================================================
+     GRÁFICAS Y ESTADÍSTICAS
+====================================================== -->
+@if (vistaActual === 'ESTADISTICAS') {
+  <section class="modulo-panel">
+    <div class="encabezado-modulo"><div><h2>📊 Gráficas y estadísticas</h2><p>Resumen de los movimientos registrados en MySQL.</p></div><button type="button" class="btn-secundario" (click)="cargarEstadisticas()">↻ Actualizar</button></div>
+    @if (cargandoEstadisticas) { <p class="estado-carga">Cargando estadísticas...</p> }
+    @if (errorEstadisticas) { <div class="alerta-error">{{ errorEstadisticas }}</div> }
+    <div class="tarjetas-resumen">
+      <article><span>Entradas de hoy</span><strong>{{ estadisticas.resumen.entradasHoy }}</strong></article>
+      <article><span>Salidas de hoy</span><strong>{{ estadisticas.resumen.salidasHoy }}</strong></article>
+      <article><span>Personas dentro</span><strong>{{ estadisticas.resumen.personasDentro }}</strong></article>
+      <article><span>Movimientos de hoy</span><strong>{{ estadisticas.resumen.movimientosHoy }}</strong></article>
+    </div>
+    <h3>Movimientos por hora</h3>
+    <div class="tabla-contenedor"><table><thead><tr><th>Hora</th><th>Entradas</th><th>Salidas</th></tr></thead><tbody>@for (hora of estadisticas.porHora; track hora.hora) { <tr><td>{{ hora.hora }}</td><td>{{ hora.entradas }}</td><td>{{ hora.salidas }}</td></tr> }</tbody></table></div>
+    <h3>Movimientos recientes</h3>
+    <div class="tabla-contenedor"><table><thead><tr><th>Fecha y hora</th><th>Persona</th><th>Identificador</th><th>Tipo</th><th>Movimiento</th></tr></thead><tbody>
+      @for (mov of estadisticas.recientes; track mov.id_movimiento) { <tr><td>{{ formatearFechaHora(mov.fecha_hora) }}</td><td>{{ mov.nombre_completo }}</td><td>{{ mov.identificador }}</td><td>{{ obtenerTipoPersona(mov.tipo_persona) }}</td><td>{{ mov.tipo_movimiento }}</td> </tr> }
+      @if (!estadisticas.recientes.length && !cargandoEstadisticas) { <tr><td colspan="5">No hay movimientos recientes.</td></tr> }
+    </tbody></table></div>
+  </section>
+}
+<!-- =====================================================
+     CONSULTAS Y REPORTES
+====================================================== -->
+@if (vistaActual === 'REPORTES') {
+  <section class="modulo-panel">
+    <div class="encabezado-modulo"><div><h2>📑 Consultas y reportes</h2><p>Filtra los movimientos y descarga el resultado en CSV para abrirlo en Excel.</p></div></div>
+    <div class="filtros-reporte">
+      <div class="campo"><label>Periodo</label><select [(ngModel)]="periodoReporte"><option value="DIA">Día</option><option value="MES">Mes</option><option value="SEMESTRE">Semestre calendario</option><option value="RANGO">Rango de fechas</option></select></div>
+      @if (periodoReporte === 'DIA') { <div class="campo"><label>Fecha</label><input type="date" [(ngModel)]="fechaReporte" /></div> }
+      @if (periodoReporte === 'MES') { <div class="campo"><label>Mes</label><input type="month" [(ngModel)]="mesReporte" /></div> }
+      @if (periodoReporte === 'SEMESTRE') { <div class="campo"><label>Año</label><input type="number" min="2000" max="2100" [(ngModel)]="anioSemestreReporte" /></div><div class="campo"><label>Semestre calendario</label><select [(ngModel)]="semestreReporte"><option value="1">Enero a junio</option><option value="2">Julio a diciembre</option></select></div> }
+      @if (periodoReporte === 'RANGO') { <div class="campo"><label>Desde</label><input type="date" [(ngModel)]="fechaInicioReporte" /></div><div class="campo"><label>Hasta</label><input type="date" [(ngModel)]="fechaFinReporte" /></div> }
+      <div class="campo"><label>Tipo de persona</label><select [(ngModel)]="tipoPersonaReporte"><option value="TODOS">Todos</option><option value="ESTUDIANTE">Estudiante</option><option value="DOCENTE">Docente</option><option value="ADMINISTRATIVO">Administrativo</option><option value="VISITANTE">Visitante</option></select></div>
+      <div class="campo"><label>Movimiento</label><select [(ngModel)]="tipoMovimientoReporte"><option value="TODOS">Entradas y salidas</option><option value="ENTRADA">Entrada</option><option value="SALIDA">Salida</option></select></div>
+      <div class="campo"><label>Carrera</label><select [(ngModel)]="carreraReporte"><option value="TODAS">Todas las carreras</option><option value="INF">Ingeniería Informática</option><option value="CIV">Ingeniería Civil</option><option value="IDC">Desarrollo Comunitario</option><option value="IND">Ingeniería Industrial</option><option value="IIA">Industrias Alimentarias</option><option value="IER">Energías Renovables</option></select></div>
+      <div class="campo"><label>Semestre del estudiante</label><select [(ngModel)]="semestreAlumnoReporte"><option value="TODOS">Todos</option>@for (sem of [1,2,3,4,5,6,7,8,9,10,11,12]; track sem) { <option [value]="sem">{{ sem }}° semestre</option> }</select></div>
+      <div class="campo"><label>Hora desde</label><input type="time" [(ngModel)]="horaDesdeReporte" /></div>
+      <div class="campo"><label>Hora hasta</label><input type="time" [(ngModel)]="horaHastaReporte" /></div>
+      <div class="campo campo-busqueda"><label>Buscar persona, matrícula o identificador</label><input type="search" [(ngModel)]="busquedaReporte" placeholder="Escribe un nombre o número" (keyup.enter)="consultarReportes()" /></div>
+    </div>
+    <div class="acciones-modulo"><button type="button" class="btn-primario" (click)="consultarReportes()" [disabled]="cargandoReporte">{{ cargandoReporte ? 'Consultando...' : '🔎 Consultar' }}</button><button type="button" class="btn-secundario" (click)="limpiarFiltrosReporte()">Limpiar filtros</button><button type="button" class="btn-descargar" (click)="exportarReporteCSV()" [disabled]="!movimientosReporte.length">⬇ Descargar CSV</button></div>
+    @if (errorReporte) { <div class="alerta-error">{{ errorReporte }}</div> }
+    <div class="tarjetas-resumen compactas"><article><span>Registros encontrados</span><strong>{{ totalReporte }}</strong></article><article><span>Entradas mostradas</span><strong>{{ entradasReporte }}</strong></article><article><span>Salidas mostradas</span><strong>{{ salidasReporte }}</strong></article></div>
+    <div class="tabla-contenedor"><table><thead><tr><th>Fecha y hora</th><th>Persona</th><th>Identificador</th><th>Tipo</th><th>Movimiento</th><th>Carrera</th><th>Semestre</th><th>Grupo</th></tr></thead><tbody>
+      @for (mov of movimientosReporte; track mov.id_movimiento) { <tr><td>{{ formatearFechaHora(mov.fecha_hora) }}</td><td>{{ mov.nombre_completo }}</td><td>{{ mov.identificador || '—' }}</td><td>{{ obtenerTipoPersona(mov.tipo_persona) }}</td><td><span class="etiqueta-movimiento">{{ mov.tipo_movimiento }}</span></td><td>{{ mov.carrera || '—' }}</td><td>{{ mov.semestre || '—' }}</td><td>{{ mov.grupo || '—' }}</td></tr> }
+      @if (!movimientosReporte.length && !cargandoReporte) { <tr><td colspan="8">No hay movimientos que coincidan con los filtros seleccionados.</td></tr> }
+    </tbody></table></div>
+    <p class="nota-tabla">Por consulta, el servidor devuelve como máximo 1,000 movimientos; el total encontrado se muestra arriba.</p>
+  </section>
+}
+<!-- =====================================================
+     HISTORIAL DE AUDITORÍA (SOLO ADMINISTRADOR)
+====================================================== -->
+@if (vistaActual === 'AUDITORIA' && esAdministrador) {
+  <section class="modulo-panel">
+
+    <div class="encabezado-modulo">
+      <div>
+        <h2>🧾 Historial de auditoría</h2>
+        <p>
+          Consulta las acciones realizadas por los usuarios
+          dentro del Sistema de Control de Acceso ITSC.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="btn-secundario"
+        (click)="consultarAuditoria()"
+        [disabled]="cargandoAuditoria">
+        ↻ Actualizar
+      </button>
+    </div>
+
+    <div class="tarjetas-resumen compactas">
+      <article>
+        <span>Total de registros</span>
+        <strong>{{ totalAuditoria }}</strong>
+      </article>
+
+      <article>
+        <span>Página actual</span>
+        <strong>{{ paginaAuditoria }}</strong>
+      </article>
+
+      <article>
+        <span>Total de páginas</span>
+        <strong>{{ totalPaginasAuditoria }}</strong>
+      </article>
+    </div>
+
+    <h3>🔎 Filtros de búsqueda</h3>
+
+    <div class="filtros-reporte">
+
+      <div class="campo">
+        <label>Usuario</label>
+        <input
+          type="search"
+          [(ngModel)]="filtroUsuarioAuditoria"
+          placeholder="Nombre de usuario"
+          (keyup.enter)="aplicarFiltrosAuditoria()"
+        />
+      </div>
+
+      <div class="campo">
+        <label>Acción</label>
+        <input
+          type="search"
+          [(ngModel)]="filtroAccionAuditoria"
+          placeholder="Ej. LOGIN, INSERT, UPDATE"
+          (keyup.enter)="aplicarFiltrosAuditoria()"
+        />
+      </div>
+
+      <div class="campo">
+        <label>Módulo</label>
+        <input
+          type="search"
+          [(ngModel)]="filtroModuloAuditoria"
+          placeholder="Nombre del módulo"
+          (keyup.enter)="aplicarFiltrosAuditoria()"
+        />
+      </div>
+
+      <div class="campo">
+        <label>Resultado</label>
+        <input
+          type="search"
+          [(ngModel)]="filtroResultadoAuditoria"
+          placeholder="Resultado"
+          (keyup.enter)="aplicarFiltrosAuditoria()"
+        />
+      </div>
+
+      <div class="campo">
+        <label>Desde</label>
+        <input
+          type="date"
+          [(ngModel)]="fechaDesdeAuditoria"
+        />
+      </div>
+
+      <div class="campo">
+        <label>Hasta</label>
+        <input
+          type="date"
+          [(ngModel)]="fechaHastaAuditoria"
+        />
+      </div>
+
+    </div>
+
+    <div class="acciones-modulo">
+
+      <button
+        type="button"
+        class="btn-primario"
+        (click)="aplicarFiltrosAuditoria()"
+        [disabled]="cargandoAuditoria">
+        🔎 Consultar
+      </button>
+
+      <button
+        type="button"
+        class="btn-secundario"
+        (click)="limpiarFiltrosAuditoria()"
+        [disabled]="cargandoAuditoria">
+        Limpiar filtros
+      </button>
+
+    </div>
+
+    @if (cargandoAuditoria) {
+      <p class="estado-carga">
+        Cargando historial de auditoría...
+      </p>
+    }
+
+    @if (errorAuditoria) {
+      <div class="alerta-error">
+        {{ errorAuditoria }}
+      </div>
+    }
+
+    <h3>📋 Registros de actividad</h3>
+
+    <div class="tabla-contenedor">
+      <table>
+
+        <thead>
+          <tr>
+            <th>Fecha y hora</th>
+            <th>Usuario</th>
+            <th>Rol</th>
+            <th>Acción</th>
+            <th>Módulo</th>
+            <th>Descripción</th>
+            <th>Método</th>
+            <th>Ruta</th>
+            <th>Resultado</th>
+            <th>Dirección IP</th>
+            <th>ID del registro</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (
+            registro of registrosAuditoria;
+            track registro.id_auditoria
+          ) {
+            <tr>
+
+              <td>
+                {{ formatearFechaAuditoria(registro.fecha_hora) }}
+              </td>
+
+              <td>
+                {{ registro.usuario || 'Sistema' }}
+              </td>
+
+              <td>
+                {{ registro.rol || '—' }}
+              </td>
+
+              <td>
+                {{ registro.accion || '—' }}
+              </td>
+
+              <td>
+                {{ registro.modulo || '—' }}
+              </td>
+
+              <td>
+                {{ registro.descripcion || '—' }}
+              </td>
+
+              <td>
+                {{ registro.metodo_http || '—' }}
+              </td>
+
+              <td>
+                {{ registro.ruta || '—' }}
+              </td>
+
+              <td>
+                {{ registro.resultado || '—' }}
+              </td>
+
+              <td>
+                {{ registro.direccion_ip || '—' }}
+              </td>
+
+              <td>
+                {{ registro.registro_id ?? '—' }}
+              </td>
+
+            </tr>
+          }
+
+          @if (!registrosAuditoria.length && !cargandoAuditoria) {
+            <tr>
+              <td colspan="11">
+                No hay registros de auditoría para mostrar.
+              </td>
+            </tr>
+          }
+
+        </tbody>
+
+      </table>
+    </div>
+
+    <div class="acciones-modulo">
+
+      <button
+        type="button"
+        class="btn-secundario"
+        (click)="cambiarPaginaAuditoria(-1)"
+        [disabled]="paginaAuditoria <= 1 || cargandoAuditoria">
+        ← Anterior
+      </button>
+
+      <span>
+        Página {{ paginaAuditoria }} de {{ totalPaginasAuditoria }}
+      </span>
+
+      <button
+        type="button"
+        class="btn-secundario"
+        (click)="cambiarPaginaAuditoria(1)"
+        [disabled]="paginaAuditoria >= totalPaginasAuditoria || cargandoAuditoria">
+        Siguiente →
+      </button>
+
+    </div>
+
+  </section>
+}
+@if (esAdministrador) {
+  <button
+    type="button"
+    class="boton-menu boton-credenciales"
+    [class.activo]="vistaActual === 'CREDENCIALES'"
+    (click)="abrirCredenciales()">
+
+    <span class="icono-menu-credenciales">
+      <span class="material-icon">▦</span>
+    </span>
+
+    <span class="texto-menu-credenciales">
+      <strong>Credenciales QR</strong>
+      <small>Generar e imprimir credenciales</small>
+    </span>
+
+    <span class="flecha-credenciales">›</span>
+  </button>
+}
+<!-- =====================================================
+     PERSONAS DENTRO DEL ITSC
+====================================================== -->
+@if (vistaActual === 'DENTRO') {
+  <section class="modulo-panel">
+    <div class="encabezado-modulo">
+      <div>
+        <h2>👥 Personas dentro del ITSC</h2>
+        <p>Personas con entrada registrada y sin salida posterior.</p>
+      </div>
+      <button
+        type="button"
+        class="btn-secundario"
+        (click)="cargarPersonasDentro()">
+        ↻ Actualizar
+      </button>
+    </div>
+    <div class="tarjetas-resumen compactas">
+      <article>
+        <span>Total dentro</span>
+        <strong>{{ totalPersonasDentro }}</strong>
+      </article>
+      <article>
+        <span>Estudiantes</span>
+        <strong>{{ estudiantesDentro }}</strong>
+      </article>
+      <article>
+        <span>Docentes</span>
+        <strong>{{ docentesDentro }}</strong>
+      </article>
+      <article>
+        <span>Administrativos</span>
+        <strong>{{ administrativosDentro }}</strong>
+      </article>
+      <article>
+        <span>Visitantes</span>
+        <strong>{{ visitantesDentro }}</strong>
+      </article>
+    </div>
+    @if (cargandoPersonasDentro) {
+      <p class="estado-carga">Actualizando listado...</p>
+    }
+    @if (mensajePersonasDentro) {
+      <p class="mensaje-informativo">{{ mensajePersonasDentro }}</p>
+    }
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>Persona</th>
+            <th>Tipo</th>
+            <th>Último movimiento</th>
+            <th>Fecha y hora</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (persona of personasDentro; track persona.id_movimiento) {
+            <tr>
+              <td>{{ persona.nombre }}</td>
+              <td>{{ obtenerTipoPersona(persona.tipo_persona) }}</td>
+              <td>{{ persona.tipo_movimiento }}</td>
+              <td> {{ formatearFechaHora(persona.fecha_hora) }} </td>
+    
+            </tr>
+          }
+          @if (!personasDentro.length && !cargandoPersonasDentro) {
+            <tr>
+              <td colspan="4">
+                No hay personas dentro del instituto.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}
+<!-- =====================================================
+     ADMINISTRACIÓN DE REGISTROS (SOLO ADMINISTRADOR)
+====================================================== -->
+@if (vistaActual === 'ADMINISTRACION' && esAdministrador) {
+  <section class="modulo-panel">
+    <div class="encabezado-modulo"><div><h2>⚙️ Administración de registros</h2><p>Consulta y actualiza los registros guardados en la base de datos.</p></div><button type="button" class="btn-secundario" (click)="cargarRegistrosAdministracion()">↻ Recargar</button></div>
+    <div class="pestanas-admin">
+      <button type="button" [class.activa]="seccionAdministracion === 'ESTUDIANTES'" (click)="seleccionarSeccionAdministracion('ESTUDIANTES')">🎓 Estudiantes</button>
+      <button type="button" [class.activa]="seccionAdministracion === 'DOCENTES'" (click)="seleccionarSeccionAdministracion('DOCENTES')">👨‍🏫 Docentes</button>
+      <button type="button" [class.activa]="seccionAdministracion === 'ADMINISTRATIVOS'" (click)="seleccionarSeccionAdministracion('ADMINISTRATIVOS')">🧑‍💼 Administrativos</button>
+      <button type="button" [class.activa]="seccionAdministracion === 'VISITANTES'" (click)="seleccionarSeccionAdministracion('VISITANTES')">🪪 Visitantes</button>
+    </div>
+    <div class="campo campo-busqueda"><label>Buscar en esta sección</label><input type="search" [(ngModel)]="busquedaAdministracion" placeholder="Nombre, matrícula, carrera, correo..." /></div>
+    @if (cargandoRegistrosAdministracion) { <p class="estado-carga">Cargando registros...</p> }
+    @if (mensajeAdministracion) { <p class="mensaje-informativo">{{ mensajeAdministracion }}</p> }
+    @if (mostrarFormularioEdicion) {
+      <div class="form-edicion-admin"><h3>Editar {{ tipoRegistroEditando.toLowerCase() }}</h3><div class="formulario-admin">
+        <div class="campo"><label>Nombre *</label><input [(ngModel)]="formularioEdicion['nombre']" /></div>
+        <div class="campo"><label>Apellidos *</label><input [(ngModel)]="formularioEdicion['apellidos']" /></div>
+        <div class="campo"><label>Correo</label><input type="email" [(ngModel)]="formularioEdicion['correo']" /></div>
+        <div class="campo"><label>Teléfono</label><input [(ngModel)]="formularioEdicion['telefono']" /></div>
+        @if (tipoRegistroEditando === 'ESTUDIANTES') {
+          <div class="campo"><label>Número de control</label><input [(ngModel)]="formularioEdicion['numero_control']" /></div>
+          <div class="campo"><label>ID de carrera</label><input type="number" min="1" [(ngModel)]="formularioEdicion['id_carrera']" /></div>
+          <div class="campo"><label>Semestre</label><input type="number" min="1" max="12" [(ngModel)]="formularioEdicion['semestre']" /></div>
+          <div class="campo"><label>Grupo</label><input [(ngModel)]="formularioEdicion['grupo']" /></div>
+          <div class="campo"><label>Edad</label><input type="number" min="1" max="120" [(ngModel)]="formularioEdicion['edad']" /></div>
+          <div class="campo"><label>Nombre del tutor</label><input [(ngModel)]="formularioEdicion['tutor_nombre']" /></div>
+          <div class="campo"><label>Correo del tutor</label><input type="email" [(ngModel)]="formularioEdicion['tutor_correo']" /></div>
+          <div class="campo"><label>Teléfono del tutor</label><input [(ngModel)]="formularioEdicion['tutor_telefono']" /></div>
+          <div class="campo"><label>Notificaciones al tutor</label><select [(ngModel)]="formularioEdicion['tutor_notificaciones']"><option [ngValue]="0">Desactivadas</option><option [ngValue]="1">Activadas</option></select></div>
+        }
+        @if (tipoRegistroEditando === 'DOCENTES' || tipoRegistroEditando === 'ADMINISTRATIVOS') { <div class="campo"><label>Número de empleado</label><input [(ngModel)]="formularioEdicion['numero_empleado']" /></div> }
+        @if (tipoRegistroEditando === 'ADMINISTRATIVOS') { <div class="campo"><label>Departamento</label><input [(ngModel)]="formularioEdicion['departamento']" /></div><div class="campo"><label>Puesto</label><input [(ngModel)]="formularioEdicion['puesto']" /></div> }
+        @if (tipoRegistroEditando === 'VISITANTES') { <div class="campo"><label>Departamento a visitar</label><input [(ngModel)]="formularioEdicion['departamento_visitar']" /></div><div class="campo"><label>Persona a visitar</label><input [(ngModel)]="formularioEdicion['persona_visitar']" /></div><div class="campo"><label>Asunto</label><input [(ngModel)]="formularioEdicion['asunto']" /></div><div class="campo"><label>Institución</label><input [(ngModel)]="formularioEdicion['institucion_procedencia']" /></div> }
+        <div class="campo"><label>Estado</label><select [(ngModel)]="formularioEdicion['estado']"><option [ngValue]="1">Activo</option><option [ngValue]="0">Inactivo</option></select></div>
+      </div>
+      @if (mensajeEdicion) { <p class="mensaje-informativo">{{ mensajeEdicion }}</p> }
+      <div class="acciones-modulo"><button type="button" class="btn-primario" (click)="guardarEdicion()" [disabled]="guardandoEdicion">{{ guardandoEdicion ? 'Guardando...' : 'Guardar cambios' }}</button><button type="button" class="btn-secundario" (click)="cancelarEdicion()">Cancelar</button></div></div>
+    }
+    @if (seccionAdministracion === 'ESTUDIANTES') {
+      <div class="tabla-contenedor"><table><thead><tr><th>No. control</th><th>Nombre</th><th>Carrera</th><th>Semestre</th><th>Grupo</th><th>Correo</th><th>Estado</th><th>Acción</th></tr></thead><tbody>@for (alumno of alumnosFiltrados; track alumno.id_alumno) { <tr><td>{{ alumno.numero_control }}</td><td>{{ alumno.nombre }} {{ alumno.apellidos }}</td><td>{{ alumno.carrera_nombre || alumno.clave_carrera || '—' }}</td><td>{{ alumno.semestre || '—' }}</td><td>{{ alumno.grupo || '—' }}</td><td>{{ alumno.correo || '—' }}</td><td>{{ alumno.estado === 0 ? 'Inactivo' : 'Activo' }}</td><td><button type="button" class="btn-tabla" (click)="editarAlumno(alumno)">Editar</button></td></tr>} @if (!alumnosFiltrados.length && !cargandoRegistrosAdministracion) { <tr><td colspan="8">No hay estudiantes para mostrar.</td></tr> }</tbody></table></div>
+    }
+    @if (seccionAdministracion === 'DOCENTES') {
+      <div class="tabla-contenedor"><table><thead><tr><th>No. empleado</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Estado</th><th>Acción</th></tr></thead><tbody>@for (docente of docentesFiltrados; track docente.id_docente) { <tr><td>{{ docente.numero_empleado }}</td><td>{{ docente.nombre }} {{ docente.apellidos }}</td><td>{{ docente.correo || '—' }}</td><td>{{ docente.telefono || '—' }}</td><td>{{ docente.estado === 0 ? 'Inactivo' : 'Activo' }}</td><td><button type="button" class="btn-tabla" (click)="editarDocente(docente)">Editar</button></td></tr>} @if (!docentesFiltrados.length && !cargandoRegistrosAdministracion) { <tr><td colspan="6">No hay docentes para mostrar.</td></tr> }</tbody></table></div>
+    }
+    @if (seccionAdministracion === 'ADMINISTRATIVOS') {
+      <div class="tabla-contenedor"><table><thead><tr><th>No. empleado</th><th>Nombre</th><th>Departamento</th><th>Puesto</th><th>Correo</th><th>Estado</th><th>Acción</th></tr></thead><tbody>@for (administrativo of administrativosFiltrados; track administrativo.id_administrativo) { <tr><td>{{ administrativo.numero_empleado }}</td><td>{{ administrativo.nombre }} {{ administrativo.apellidos }}</td><td>{{ administrativo.departamento || '—' }}</td><td>{{ administrativo.puesto || '—' }}</td><td>{{ administrativo.correo || '—' }}</td><td>{{ administrativo.estado === 0 ? 'Inactivo' : 'Activo' }}</td><td><button type="button" class="btn-tabla" (click)="editarAdministrativo(administrativo)">Editar</button></td></tr>} @if (!administrativosFiltrados.length && !cargandoRegistrosAdministracion) { <tr><td colspan="7">No hay administrativos para mostrar.</td></tr> }</tbody></table></div>
+    }
+    @if (seccionAdministracion === 'VISITANTES') {
+      <div class="tabla-contenedor"><table><thead><tr><th>ID</th><th>Nombre</th><th>Departamento</th><th>Persona a visitar</th><th>Motivo</th><th>Teléfono</th><th>Acción</th></tr></thead><tbody>@for (visitante of visitantesFiltrados; track visitante.id_visitante) { <tr><td>{{ visitante.id_visitante }}</td><td>{{ visitante.nombre }} {{ visitante.apellidos }}</td><td>{{ visitante.departamento_visitar }}</td><td>{{ visitante.persona_visitar }}</td><td>{{ visitante.asunto }}</td><td>{{ visitante.telefono || '—' }}</td><td><button type="button" class="btn-tabla" (click)="editarVisitante(visitante)">Editar</button></td></tr>} @if (!visitantesFiltrados.length && !cargandoRegistrosAdministracion) { <tr><td colspan="7">No hay visitantes para mostrar.</td></tr> }</tbody></table></div>
+    }
+   
+    @if (esAdministrador) {
+  <div class="seccion-importacion">
+    <button
+      type="button"
+      class="admin-categoria"
+      [class.activa]="seccionAdministracion === 'IMPORTAR'"
+      (click)="seleccionarSeccionAdministracion('IMPORTAR')">
+
+      <div class="admin-categoria-icono">
+        <span>📊</span>
+      </div>
+
+      <div class="admin-categoria-texto">
+        <strong>Importar Excel</strong>
+        <span>Cargar y actualizar padrones institucionales</span>
+      </div>
+
+      <span class="flecha">→</span>
+    </button>
+
+    @if (seccionAdministracion === 'IMPORTAR') {
+      <div class="panel-importacion">
+        <div class="panel-importacion-encabezado">
+          <div>
+            <h3>Importación de padrones</h3>
+            <p>
+              Selecciona y carga los archivos Excel para actualizar
+              los registros institucionales.
+            </p>
+          </div>
+          <span class="icono-excel">XLS</span>
+        </div>
+
+        <app-importacion-excel></app-importacion-excel>
+      </div>
+    }
+    
+  </div>
+}
+
+
+  </section>
+}
+<!-- =====================================================
+     MÓDULO DE CREDENCIALES QR (SOLO ADMINISTRADOR)
+====================================================== -->
+@if (vistaActual === 'CREDENCIALES' && esAdministrador) {
+  <section class="modulo-panel modulo-credenciales">
+
+    <div class="encabezado-modulo">
+      <div>
+        <h2>▦ Credenciales QR</h2>
+        <p>
+          Genera, consulta e imprime las credenciales
+          de los estudiantes del ITSC.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="btn-secundario"
+        (click)="volverInicio()">
+        ← Volver al inicio
+      </button>
+    </div>
+
+    <div class="qr-manager-contenedor">
+      <app-qr-manager></app-qr-manager>
+    </div>
+
+  </section>
+}
+  </main>
+
+  <!-- =====================================================
+       PIE DE PÁGINA
+  ====================================================== -->
+  <footer class="pie">
+  <p>
+    Sistema de Control de Acceso — Instituto Tecnológico
+    Superior de Cintalapa
+  </p>
+  <nav class="enlaces-legales" aria-label="Avisos legales">
+    <button type="button" (click)="abrirAviso('legal')">
+      Aviso legal
+    </button>
+    <button type="button" (click)="abrirAviso('privacidad')">
+      Aviso de privacidad
+    </button>
+    <button type="button" (click)="abrirAviso('cookies')">
+      Cookies y sesiones
+    </button>
+  </nav>
+  @if (tipoAvisoAbierto) {
+    <div class="fondo-aviso" (click)="cerrarAviso()">
+      <section
+        class="ventana-aviso"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-aviso-sistema"
+        (click)="$event.stopPropagation()">
+        <button
+          type="button"
+          class="cerrar-aviso"
+          aria-label="Cerrar aviso"
+          (click)="cerrarAviso()">
+          ✕
+        </button>
+        @if (tipoAvisoAbierto === 'legal') {
+          <h2 id="titulo-aviso-sistema">Aviso legal</h2>
+          <p>
+            Este sistema es un prototipo académico desarrollado como
+            proyecto de residencia para apoyar el registro y consulta
+            de entradas y salidas en el entorno del ITSC.
+          </p>
+          <p>
+            Su uso institucional y las condiciones definitivas de
+            operación deberán ser validados por las autoridades
+            correspondientes.
+          </p>
+        }
+        @if (tipoAvisoAbierto === 'privacidad') {
+          <h2 id="titulo-aviso-sistema">Aviso de privacidad</h2>
+          <p>
+            El prototipo contempla datos identificativos, datos de
+            contacto y registros de movimientos para pruebas de
+            control de acceso.
+          </p>
+          <p>
+            Antes de utilizar datos personales reales o implementar
+            el sistema oficialmente, deberá validarse el aviso formal
+            correspondiente, incluyendo responsable, finalidades,
+            conservación y medidas de protección.
+          </p>
+          <p class="nota-aviso">
+            Este texto es un borrador académico.
+          </p>
+        }
+        @if (tipoAvisoAbierto === 'cookies') {
+          <h2 id="titulo-aviso-sistema">Cookies y sesiones</h2>
+          <p>
+            El prototipo puede utilizar cookies técnicas para mantener
+            las sesiones de usuarios autenticados. La configuración
+            definitiva debe corresponder a la implementada en el servidor.
+          </p>
+        }
+        <button
+          type="button"
+          class="boton-cerrar-aviso"
+          (click)="cerrarAviso()">
+          Cerrar
+        </button>
+      </section>
+    </div>
+  }
+</footer>
+<!-- ESCÁNER QR -->
+@if (mostrarEscanerQR) {
+  <app-qr-scanner
+    (codigoLeido)="procesarCodigoQR($event)"
+    (cerrar)="cerrarEscanerQR()">
+  </app-qr-scanner>
+}
+@if (cargandoAlumnoQR || registrandoMovimientoQR) {
+  <p class="qr-mensaje-estado">Procesando información...</p>
+}
+@if (mensajeQR) {
+  <div class="qr-mensaje-estado">{{ mensajeQR }}</div>
+}
+
+</div>
+}

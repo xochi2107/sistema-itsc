@@ -1,0 +1,337 @@
+<div class="cliente-contenedor">
+  <!-- ENCABEZADO -->
+  <header class="cliente-header">
+    <div class="cliente-identidad">
+      <img
+        src="/logo.png"
+        alt="Logo ITSC"
+        class="cliente-logo"
+      >
+      <div>
+        <h1>Sistema ITSC</h1>
+        <p>Panel de Administración</p>
+      </div>
+    </div>
+    <div class="usuario-info">
+      <span>Administración</span>
+      <strong>Panel de control</strong>
+    </div>
+  </header>
+  <!-- CUERPO -->
+  <div class="cliente-cuerpo">
+    <!-- MENÚ LATERAL -->
+    <aside class="menu-lateral">
+      <div class="menu-titulo">
+        MENÚ PRINCIPAL
+      </div>
+      <button
+        [class.activo]="moduloSeleccionado === 'inicio'"
+        (click)="seleccionarModulo('inicio')"
+      >
+        <span>🏠</span>
+        Inicio
+      </button>
+      <button
+        [class.activo]="moduloSeleccionado === 'comunidad'"
+        (click)="seleccionarModulo('comunidad')"
+      >
+        <span>👥</span>
+        Comunidad
+      </button>
+      <button
+        [class.activo]="moduloSeleccionado === 'visitas'"
+        (click)="seleccionarModulo('visitas')"
+      >
+        <span>🚶</span>
+        Registros de visita
+      </button>
+      <button
+        [class.activo]="moduloSeleccionado === 'accesos'"
+        (click)="seleccionarModulo('accesos')"
+      >
+        <span>📋</span>
+        Registros de acceso
+      </button>
+      <button
+        [class.activo]="moduloSeleccionado === 'reportes'"
+        (click)="seleccionarModulo('reportes')"
+      >
+        <span>📊</span>
+        Consultas y reportes
+      </button>
+      <button
+        [class.activo]="moduloSeleccionado === 'estadisticas'"
+        (click)="seleccionarModulo('estadisticas')"
+      >
+        <span>📈</span>
+        Estadísticas
+      </button>
+      <button
+        [class.activo]="moduloSeleccionado === 'historial'"
+        (click)="seleccionarModulo('historial')"
+      >
+        <span>🔎</span>
+        Historial por persona
+      </button>
+      <button
+        [class.activo]="moduloSeleccionado === 'dentro'"
+        (click)="seleccionarModulo('dentro')"
+      >
+        <span>👤</span>
+        Personas actualmente dentro
+      </button>
+    </aside>
+    <!-- CONTENIDO -->
+    <main class="cliente-contenido">
+      @if (moduloSeleccionado === 'inicio') {
+        <section class="bienvenida-cliente">
+          <h2>Bienvenido al Sistema ITSC</h2>
+          <p>
+            Panel de administración y consulta
+            del control de acceso institucional.
+          </p>
+        </section>
+        <section class="tarjetas-dashboard">
+          <div class="tarjeta-dashboard">
+            <div class="icono">👨‍🎓</div>
+            <div>
+              <h3>Estudiantes</h3>
+              <p>Consulta de estudiantes registrados</p>
+            </div>
+          </div>
+          <div class="tarjeta-dashboard">
+            <div class="icono">👨‍🏫</div>
+            <div>
+              <h3>Docentes</h3>
+              <p>Consulta del personal docente</p>
+            </div>
+          </div>
+          <div class="tarjeta-dashboard">
+            <div class="icono">👨‍💼</div>
+            <div>
+              <h3>Administrativos</h3>
+              <p>Consulta del personal administrativo</p>
+            </div>
+          </div>
+          <div class="tarjeta-dashboard">
+            <div class="icono">🚶</div>
+            <div>
+              <h3>Visitantes</h3>
+              <p>Consulta de registros de visita</p>
+            </div>
+          </div>
+          <div class="tarjeta-dashboard">
+            <div class="icono">📋</div>
+            <div>
+              <h3>Accesos</h3>
+              <p>Entradas y salidas registradas</p>
+            </div>
+          </div>
+          <div class="tarjeta-dashboard">
+            <div class="icono">📊</div>
+            <div>
+              <h3>Reportes</h3>
+              <p>Consultas y generación de reportes</p>
+            </div>
+          </div>
+        </section>
+      }
+      @if (moduloSeleccionado === 'comunidad') {
+        <section class="seccion-cliente">
+          <h2>Comunidad estudiantil</h2>
+          <p>
+            Consulta la información de las personas
+            pertenecientes al Instituto.
+          </p>
+          <div class="opciones-comunidad">
+            <button
+              (click)="seleccionarModulo('estudiantes')"
+            >
+              👨‍🎓
+              <strong>Estudiantes</strong>
+              <span>Consultar estudiantes</span>
+            </button>
+            <button
+              (click)="seleccionarModulo('docentes')"
+            >
+              👨‍🏫
+              <strong>Docentes</strong>
+              <span>Consultar docentes</span>
+            </button>
+            <button
+              (click)="seleccionarModulo('administrativos')"
+            >
+              👨‍💼
+              <strong>Administrativos</strong>
+              <span>Consultar administrativos</span>
+            </button>
+          </div>
+        </section>
+      }
+      @if (moduloSeleccionado === 'estudiantes') {
+        <section class="seccion-cliente">
+          <h2>Estudiantes</h2>
+          <div class="mensaje-proximamente">
+            <span>👨‍🎓</span>
+            <h3>Consulta de estudiantes</h3>
+            <p>
+              Aquí podremos buscar y consultar
+              la información de los estudiantes.
+            </p>
+          </div>
+        </section>
+      }
+      @if (moduloSeleccionado === 'docentes') {
+        <section class="seccion-cliente">
+          <h2>Docentes</h2>
+          <div class="mensaje-proximamente">
+            <span>👨‍🏫</span>
+            <h3>Consulta de docentes</h3>
+            <p>
+              Aquí podremos consultar la información
+              del personal docente.
+            </p>
+          </div>
+        </section>
+      }
+      @if (moduloSeleccionado === 'administrativos') {
+        <section class="seccion-cliente">
+          <h2>Administrativos</h2>
+          <div class="mensaje-proximamente">
+            <span>👨‍💼</span>
+            <h3>Consulta de administrativos</h3>
+            <p>
+              Aquí podremos consultar la información
+              del personal administrativo.
+            </p>
+          </div>
+        </section>
+      }
+      @if (moduloSeleccionado === 'visitas') {
+        <section class="seccion-cliente">
+          <h2>Registros de visita</h2>
+          <div class="mensaje-proximamente">
+            <span>🚶</span>
+            <h3>Registro de visitantes</h3>
+            <p>
+              Aquí se mostrarán los visitantes registrados
+              en el Instituto.
+            </p>
+          </div>
+        </section>
+      }
+      @if (moduloSeleccionado === 'accesos') {
+        <section class="seccion-cliente">
+          <h2>Registros de acceso</h2>
+          <div class="mensaje-proximamente">
+            <span>📋</span>
+            <h3>Entradas y salidas</h3>
+            <p>
+              Aquí se mostrarán todos los movimientos
+              registrados por el sistema.
+            </p>
+          </div>
+        </section>
+      }
+      @if (moduloSeleccionado === 'reportes') {
+        <section class="seccion-cliente">
+          <h2>Consultas y reportes</h2>
+          <div class="filtros-preview">
+            <div>
+              <label>Fecha</label>
+              <input type="date">
+            </div>
+            <div>
+              <label>Tipo de persona</label>
+              <select>
+                <option>Todos</option>
+                <option>Estudiante</option>
+                <option>Docente</option>
+                <option>Administrativo</option>
+                <option>Visitante</option>
+              </select>
+            </div>
+            <div>
+              <label>Movimiento</label>
+              <select>
+                <option>Todos</option>
+                <option>Entrada</option>
+                <option>Salida</option>
+              </select>
+            </div>
+          </div>
+          <div class="mensaje-proximamente">
+            <span>📊</span>
+            <h3>Reportes</h3>
+            <p>
+              Posteriormente conectaremos esta sección
+              con MySQL para generar los reportes.
+            </p>
+          </div>
+        </section>
+      }
+      @if (moduloSeleccionado === 'estadisticas') {
+        <section class="seccion-cliente">
+          <h2>Estadísticas</h2>
+          <div class="estadisticas-preview">
+            <div>
+              <strong>0</strong>
+              <span>Entradas hoy</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span>Salidas hoy</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span>Personas dentro</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span>Visitantes</span>
+            </div>
+          </div>
+        </section>
+      }
+      @if (moduloSeleccionado === 'historial') {
+        <section class="seccion-cliente">
+          <h2>Historial por persona</h2>
+          <div class="busqueda-preview">
+            <input
+              type="text"
+              placeholder="Número de control, empleado o nombre"
+            >
+            <button>
+              🔎 Buscar
+            </button>
+          </div>
+          <div class="mensaje-proximamente">
+            <span>🔎</span>
+            <h3>Historial</h3>
+            <p>
+              Aquí consultaremos las entradas y salidas
+              de una persona específica.
+            </p>
+          </div>
+        </section>
+      }
+      @if (moduloSeleccionado === 'dentro') {
+        <section class="seccion-cliente">
+          <h2>Personas actualmente dentro</h2>
+          <div class="mensaje-proximamente">
+            <span>👥</span>
+            <h3>Control de personas dentro del Instituto</h3>
+            <p>
+              Aquí mostraremos quiénes tienen actualmente
+              una entrada registrada sin una salida posterior.
+            </p>
+          </div>
+        </section>
+      }
+    </main>
+  </div>
+  <!-- PIE -->
+  <footer class="cliente-footer">
+    Sistema de Control de Acceso - ITSC
+  </footer>
+</div>

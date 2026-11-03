@@ -1,0 +1,101 @@
+.pagina {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f4f6f9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.encabezado-pagina {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+.encabezado-pagina h2 {
+  margin: 0 0 6px;
+  color: #17365d;
+  font-size: 27px;
+}
+.encabezado-pagina p {
+  margin: 0;
+  color: #6b7280;
+}
+.btn-agregar {
+  border: none;
+  background: #17365d;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn-agregar:hover {
+  background: #0f2744;
+}
+.contenedor {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.barra {
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.barra input {
+  width: 300px;
+  padding: 10px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  outline: none;
+  font-size: 14px;
+}
+.barra input:focus {
+  border-color: #17365d;
+}
+.tabla-contenedor {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  background: #f8fafc;
+  color: #374151;
+  font-size: 13px;
+  text-align: left;
+  padding: 15px;
+  border-bottom: 1px solid #e5e7eb;
+}
+td {
+  padding: 15px;
+  font-size: 13px;
+  color: #4b5563;
+  border-bottom: 1px solid #e5e7eb;
+}
+.estado {
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+}
+.estado.activo {
+  background: #dcfce7;
+  color: #166534;
+}
+.btn-editar,
+.btn-eliminar {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-right: 5px;
+}
+.btn-editar {
+  background: #e7f0ff;
+  color: #17365d;
+}
+.btn-eliminar {
+  background: #fee2e2;
+  color: #b91c1c;
+}
